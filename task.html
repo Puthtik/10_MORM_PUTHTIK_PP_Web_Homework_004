@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <title>Document</title>
+  </head>
+  <body class="bg-blue-200 flex flex-col items-center pt-25 gap-7">
+    <div class="w-8/12 h-20 flex justify-between items-center pt-12">
+      <span class="font-bold text-3xl">Task List</span>
+      <!-- add -->
+      <form action="">
+        <input
+          type="button"
+          id="btnAdd"
+          value="Add Task"
+          class="w-auto h-auto p-2 bg-purple-600 font-bold text-white text-3xl rounded-2xl cursor-pointer"
+        />
+      </form>
+    </div>
+    <div
+      class="w-8/12 h-20 bg-white rounded-3xl shadow-xl flex justify-between items-center px-10"
+    >
+      <p class="w-3/12 font-bold text-2xl text-cyan-500">TASK</p>
+      <p class="font-bold text-2xl text-cyan-500">PRIORITY</p>
+      <p class="font-bold text-2xl text-cyan-500">STATUS</p>
+      <p class="font-bold text-2xl text-yellow-300">ACTION</p>
+    </div>
+    <!-- task list -->
+    <div class="w-8/12 flex flex-col gap-4" id="taskList"></div>
+    <!-- popup on screen -->
+    <div
+      id="popupForm"
+      class="hidden fixed inset-0 bg-[rgb(0,0,0,0.4)] flex justify-center items-center"
+    >
+      <div class="bg-white w-130 rounded-3xl p-8 relative">
+        <!-- close button -->
+        <button
+          id="closePopup"
+          class="absolute top-5 right-6 text-2xl font-bold"
+        >
+          X
+        </button>
+        <h2 class="text-3xl font-bold mb-6">Add Task</h2>
+        <!-- task -->
+        <label class="font-semibold text-lg">Task</label>
+        <input
+          id="taskInput"
+          type="text"
+          class="w-full border-2 border-cyan-400 rounded-xl p-3 mt-2 mb-6 outline-none"
+          placeholder="Enter task"
+        />
+        <!-- priority -->
+        <label class="font-semibold text-lg">Priority</label>
+        <div class="flex gap-4 mt-3 mb-6">
+          <button
+            class="priorityBtn border-2 border-red-400 text-red-500 px-5 py-2 rounded-full hover:text-white hover:bg-red-400"
+          >
+            High
+          </button>
+
+          <button
+            class="priorityBtn border-2 border-yellow-400 text-yellow-500 px-5 py-2 rounded-full hover:text-white hover:bg-yellow-400"
+          >
+            Medium
+          </button>
+
+          <button
+            class="priorityBtn border-2 border-green-400 text-green-500 px-5 py-2 rounded-full hover:text-white hover:bg-green-400"
+          >
+            Low
+          </button>
+        </div>
+        <!-- status -->
+        <label class="font-semibold text-lg">Status</label>
+        <div class="flex gap-4 mt-3 mb-8">
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            To Do
+          </button>
+
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            Progress
+          </button>
+
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            Done
+          </button>
+        </div>
+        <!-- btn add -->
+        <div class="flex justify-end">
+          <button
+            id="saveTask"
+            class="bg-purple-700 text-white px-10 py-3 rounded-xl text-lg"
+          >
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- delete popup -->
+    <div
+      id="deletePopup"
+      class="hidden fixed inset-0 bg-[rgb(0,0,0,0.4)] flex justify-center items-center"
+    >
+      <div
+        class="bg-white w-130 rounded-3xl p-8 relative flex flex-col items-center gap-6"
+      >
+        <i class="fa-solid fa-triangle-exclamation text-red-400 text-5xl"></i>
+        <h2 class="text-3xl font-bold text-red-600">Are you sure ?</h2>
+        <div class="flex gap-4">
+          <button
+            id="confirmDelete"
+            class="bg-red-500 text-white px-8 py-2 rounded-xl"
+          >
+            Yes
+          </button>
+          <button
+            id="cancelDelete"
+            class="bg-blue-500 text-white px-8 py-2 rounded-xl"
+          >
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- update popup -->
+    <div
+      id="updatePopup"
+      class="hidden fixed inset-0 bg-[rgb(0,0,0,0.4)] flex justify-center items-center"
+    >
+      <div class="bg-white w-130 rounded-3xl p-8 relative">
+        <!-- close button -->
+        <button
+          id="closeUpdatePopup"
+          class="absolute top-5 right-6 text-2xl font-bold"
+        >
+          X
+        </button>
+        <h2 class="text-3xl font-bold mb-6">Update Task</h2>
+        <!-- priority -->
+        <label class="font-semibold text-lg">Priority</label>
+        <div class="flex gap-4 mt-3 mb-8">
+          <button
+            class="updatePriorityBtn border-2 border-red-400 text-red-500 px-5 py-2 rounded-full hover:text-white hover:bg-red-400"
+          >
+            High
+          </button>
+          <button
+            class="updatePriorityBtn border-2 border-yellow-400 text-yellow-500 px-5 py-2 rounded-full hover:text-white hover:bg-yellow-400"
+          >
+            Medium
+          </button>
+          <button
+            class="updatePriorityBtn border-2 border-green-400 text-green-500 px-5 py-2 rounded-full hover:text-white hover:bg-green-400"
+          >
+            Low
+          </button>
+        </div>
+        <label class="font-semibold text-lg">Status</label>
+        <div class="flex gap-4 mt-3 mb-8">
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            To Do
+          </button>
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            Progress
+          </button>
+          <button
+            class="statusBtn border-2 border-cyan-400 text-cyan-500 px-5 py-2 rounded-full"
+          >
+            Done
+          </button>
+        </div>
+        <!-- button -->
+        <div class="flex justify-end gap-4">
+          <button
+            id="cancelUpdate"
+            class="bg-red-500 text-white px-8 py-3 rounded-xl"
+          >
+            Cancel
+          </button>
+          <button
+            id="updateTask"
+            class="bg-purple-700 text-white px-10 py-3 rounded-xl text-lg"
+          >
+            Update
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="./tack.js"></script>
+  </body>
+</html>
